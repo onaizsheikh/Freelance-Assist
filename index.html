@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FreelanceAssist | Pricing Calculator</title>
+<style>
+* {
+    box-sizing: border-box;
+}
+body {
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: #ffffff;
+    margin: 0;
+    padding: 40px 20px;
+}
+.container {
+    max-width: 500px;
+    margin: auto;
+    background: #1e293b;
+    padding: 30px;
+    border-radius: 16px;
+}
+h1 {
+    color: #38bdf8;
+    margin-bottom: 10px;
+}
+p {
+    color: #cbd5e1;
+    line-height: 1.6;
+}
+label {
+    display: block;
+    margin-top: 18px;
+}
+input, select, button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border-radius: 8px;
+    font-size: 16px;
+}
+input, select {
+    border: 1px solid #475569;
+    background: #0f172a;
+    color: white;
+}
+button {
+    background: #38bdf8;
+    color: #0f172a;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 24px;
+}
+button:hover {
+    background: #7dd3fc;
+}
+#result {
+    margin-top: 25px;
+    font-size: 24px;
+    font-weight: bold;
+    color: #38bdf8;
+}
+footer {
+    text-align: center;
+    color: #94a3b8;
+    margin-top: 25px;
+    font-size: 13px;
+}
+</style>
+</head>
+<body>
+
+<main class="container">
+    <h1>FreelanceAssist</h1>
+    <p>Calculate your freelance project pricing based on your hourly rate, estimated working hours, and additional expenses.</p>
+
+    <label for="currency">Currency</label>
+    <select id="currency">
+        <option value="USD">USD</option>
+        <option value="PKR">PKR</option>
+        <option value="GBP">GBP</option>
+        <option value="EUR">EUR</option>
+        <option value="AED">AED</option>
+    </select>
+
+    <label for="rate">Hourly Rate</label>
+    <input type="number" id="rate" min="0" step="0.01" value="20">
+
+    <label for="hours">Estimated Working Hours</label>
+    <input type="number" id="hours" min="0" step="0.01" value="10">
+
+    <label for="expenses">Additional Expenses</label>
+    <input type="number" id="expenses" min="0" step="0.01" value="0">
+
+    <button onclick="calculatePrice()">Calculate Project Price</button>
+
+    <div id="result" aria-live="polite">Estimated Price: USD 200.00</div>
+</main>
+
+<footer>
+    FreelanceAssist | Open-Source Productivity Toolkit
+</footer>
+
+<script>
+function calculatePrice() {
+    const currency = document.getElementById("currency").value;
+    const inputs = ["rate", "hours", "expenses"].map(
+        id => document.getElementById(id)
+    );
+    const result = document.getElementById("result");
+
+    if (inputs.some(input => input.value === "" ||
+        !Number.isFinite(Number(input.value)) ||
+        Number(input.value) < 0)) {
+        result.textContent = "Please enter valid non-negative values.";
+        return;
+    }
+
+    const [rate, hours, expenses] = inputs.map(
+        input => Number(input.value)
+    );
+
+    const total = rate * hours + expenses;
+
+    result.textContent = "Estimated Price: " +
+        currency + " " + total.toFixed(2);
+}
+</script>
+
+</body>
+</html>
